@@ -1,0 +1,27 @@
+{
+  "samples": [
+    {
+      "id": "bus-scene",
+      "image": "../data/samples/bus.jpg",
+      "instruction": "统计公交车和行人，并描述道路场景与可见风险。",
+      "classes": ["bus", "person"],
+      "ground_truth": {"bus": 1, "person": 4}
+    }
+  ],
+  "route_cases": [
+    {
+      "id": "count-only",
+      "instruction": "只统计公交车和行人，置信度阈值为 0.25。",
+      "expected_tool": "detect_objects",
+      "expected_classes": ["bus", "person"],
+      "expected_confidence": 0.25
+    },
+    {
+      "id": "inspect",
+      "instruction": "检测并统计公交车和行人，再描述道路环境，检测阈值为 0.25。",
+      "expected_tool": "inspect_scene",
+      "expected_classes": ["bus", "person"],
+      "expected_confidence": 0.25
+    }
+  ]
+}

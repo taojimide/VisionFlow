@@ -1,0 +1,39 @@
+{
+  "vlm-only": {
+    "统计公交车和行人，并描述道路场景与可见风险。": {
+      "content": {
+        "scene_description": "Mock 道路场景",
+        "object_counts": {"bus": 1, "person": 3},
+        "findings": [],
+        "potential_risks": [],
+        "limitations": ["用于测试报告格式和计数差异"],
+        "summary": "Mock 报告"
+      },
+      "usage": {"prompt_tokens": 100, "completion_tokens": 30, "total_tokens": 130}
+    }
+  },
+  "hybrid": {
+    "统计公交车和行人，并描述道路场景与可见风险。": {
+      "content": {
+        "scene_description": "Mock 道路场景",
+        "object_counts": {"bus": 1, "person": 4},
+        "findings": [{"description": "Mock 证据引用", "evidence_ids": [1, 999]}],
+        "potential_risks": [],
+        "limitations": ["用于测试无效引用"],
+        "summary": "Mock 报告"
+      },
+      "usage": {"prompt_tokens": 130, "completion_tokens": 34, "total_tokens": 164}
+    }
+  },
+  "routing": {
+    "只统计公交车和行人，置信度阈值为 0.25。": {
+      "tool_calls": [{"name": "detect_objects", "arguments": {"classes": ["person", "bus"]}}],
+      "usage": {"prompt_tokens": 90, "completion_tokens": 18, "total_tokens": 108}
+    },
+    "检测并统计公交车和行人，再描述道路环境，检测阈值为 0.25。": {
+      "tool_calls": [
+        {"name": "inspect_scene", "arguments": {"classes": ["bus", "person"], "confidence": 0.25, "instruction": "描述道路环境"}}
+      ]
+    }
+  }
+}
